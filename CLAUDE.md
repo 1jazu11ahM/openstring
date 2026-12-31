@@ -94,6 +94,7 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 - Apple style: large titles, rounded white cards on light grey (black in dark mode), rounded system font (Nunito where Apple's isn't available), tab bar on phones, sidebar from 800 px.
 - Four tabs: Today, Course, Neck, Tuner. Setup is behind the button on Today (phones) or at the bottom of the sidebar. One main button per screen.
 - Tap / Guitar / Name is switched inside the practice screen (`drawModes()`, `setMode()` in `practice.js`), not before it.
+- Text weights live in one block at the end of `app.css`: 900 for the note and page titles, 700–800 for buttons and headings, 500–600 for names and settings, 400 for explanations. Don't make everything bold.
 - Phone first, big buttons (44 px or more), few words. Check light and dark.
 - The canvas with all three design proposals is in Ijaz's claude.ai artifacts: "Open String redesign: 3 proposals". Night Stage and Pedalboard were not chosen.
 - Don't copy Fret Pro's name, look or artwork.
