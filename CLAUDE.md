@@ -75,6 +75,8 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 
 **Practice levels:** right first time and quick = up one level, but only when the note is due (or still at level 0–1). A miss = down two. Waits: 0, 0, 1, 3, 7, 21 days. Colours: red 0, orange 1, yellow 2, light green 3, dark green 4–5.
 
+**Course misses:** a wrong note in Course (not just late) sets `m: 1` and `due` = now on a note at level 2 or higher (`bringBack()` in `practice.js`). Practice then asks for it again; right keeps the level, wrong drops it as usual. Course never raises a level, so My progress shows only what Practice proved.
+
 **Course:** four rounds (no clock, 40, 60, 80 BPM). Light pass over all exercises first, then faster, because Ijaz doesn't want to get stuck on one. 85% passes a round. Nothing is locked.
 
 ## Microphone: things that broke before

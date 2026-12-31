@@ -50,6 +50,20 @@ with sync_playwright() as p:
                 g.wait_for_timeout(40)
             assert g.inner_text("#cdA") == "100%", g.evaluate(f"EX[{i}].t")
 
+        # a wrong note in Course comes back in Practice, but its colour doesn't change
+        g.evaluate("EX[0].g(0).forEach(x => (S.items[key(x.s, x.f % 12)] = { b: 3, due: Date.now() + 9e8, n: 1, ok: 1, at: 1 }))")
+        g.evaluate("run(EX[0], 0)")
+        g.wait_for_function("!!C && C.i === 0")
+        g.click('#neckR [data-s="1"][data-f="4"]')
+        assert g.evaluate("(({ b, m, due }) => b === 3 && m === 1 && due <= Date.now())(S.items['0-0'])")
+        assert g.evaluate("S.items['0-1'].due > Date.now()")
+        g.click("#quit")
+        g.evaluate("start(['0-0'])")
+        g.wait_for_function("!!R && !!R.q")
+        g.click('#neckR [data-s="0"][data-f="0"]')
+        assert g.evaluate("(({ b, m, due }) => b === 3 && !m && due > Date.now())(S.items['0-0'])")
+        g.click("#quit")
+
         # progress survives a reload, and moves to another copy
         before = g.evaluate("JSON.stringify([S.items, S.course])")
         g.reload()

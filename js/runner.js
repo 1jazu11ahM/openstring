@@ -15,7 +15,19 @@ async function run(e, l) {
   cur = e;
   lvl = l;
   show('round');
-  C = { e, l, how, q: e.g(prog(e).n + 1), i: -1, hit: 0, miss: 0, wrong: 0, done: false, beat: l ? 60000 / BPM[l] : 0 };
+  C = {
+    e,
+    l,
+    how,
+    q: e.g(prog(e).n + 1),
+    i: -1,
+    hit: 0,
+    miss: 0,
+    wrong: 0,
+    back: new Set(),
+    done: false,
+    beat: l ? 60000 / BPM[l] : 0,
+  };
   $('names').hidden = true;
   drawMic(how);
   drawModes();
@@ -107,6 +119,9 @@ function good() {
 }
 function bad(t) {
   C.wrong++;
+  // only a wrong note counts here: being late for the click doesn't mean you forgot it
+  const miss = C.q[C.i];
+  if (C.wrong === 1 && bringBack(miss.s, miss.f)) C.back.add(label(miss));
   $('ask').className = 'ask bad';
   if (C.l) return;
   $('qh').textContent = t + ' Try again.';
@@ -189,7 +204,7 @@ function tick() {
   step(C.i + 1);
 }
 function endRun() {
-  const { e, l, hit, q } = C,
+  const { e, l, hit, q, back } = C,
     pct = Math.round((100 * hit) / q.length),
     was = prog(e),
     ok = pct >= 85,
@@ -208,6 +223,7 @@ function endRun() {
   $('cdW').textContent = ok
     ? 'You got 85% or more, so this round counts.'
     : `You need 85% for this round to count. Try it again${l ? ', or drop one speed' : ''}, or move on and come back.`;
+  if (back.size) $('cdW').textContent += ` Practice will ask you again: ${[...back].join(', ')}.`;
   const go = ok || nx !== e ? nx : EX[(EX.indexOf(e) + 1) % EX.length];
   $('cdN').textContent = 'Next: ' + go.t;
   $('cdN').onclick = () => openEx(go);

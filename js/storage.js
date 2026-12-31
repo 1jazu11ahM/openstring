@@ -25,6 +25,7 @@ function merge(o) {
         ok: num(v.ok),
         at: num(v.at),
       };
+      if (v.m) x.m = 1; // missed in Course, waiting for Practice
       if (!S.items[k] || S.items[k].at < x.at) S.items[k] = x;
     }
   for (const [k, v] of Object.entries(o.course || {}))

@@ -136,6 +136,16 @@ $('names').onclick = e => {
   if (ok) pluck(BASE[R.q.s] + R.q.f);
   answer(ok, null, null, noteName(+b.dataset.p));
 };
+// Called when a note is missed in Course: Practice asks for it again now. The colour stays the same.
+// Notes not started yet, or still at level 0-1 (always asked), need nothing.
+function bringBack(s, f) {
+  const it = S.items[key(s, f % 12)];
+  if (!it || it.b < 2) return false;
+  it.due = it.at = Date.now();
+  it.m = 1;
+  save();
+  return true;
+}
 function heard(n) {
   if (C) return runMic(n);
   if (!R || R.how !== 'mic' || !R.q || R.q.lock) return;
@@ -186,6 +196,8 @@ function answer(ok, s, f, said) {
     now = Date.now(),
     it = S.items[q.k] || { b: 0, due: 0, n: 0, ok: 0, at: 0 },
     was = it.b;
+  const back = it.m; // here because of a Course miss: a right answer keeps the level, it doesn't raise it
+  delete it.m;
   if (!q.fresh) {
     it.n++;
     R.asked++;
@@ -197,7 +209,7 @@ function answer(ok, s, f, said) {
       it.ok++;
       R.first++;
       const quick = ms < (R.how === 'mic' ? 7000 : 4500);
-      if (it.b <= 1 || it.due <= now) it.b = Math.min(5, it.b + (quick || it.b < 2 ? 1 : 0));
+      if (!back && (it.b <= 1 || it.due <= now)) it.b = Math.min(5, it.b + (quick || it.b < 2 ? 1 : 0));
     } else {
       it.b = Math.max(0, it.b - 2);
       R.miss[q.k] = 1;
