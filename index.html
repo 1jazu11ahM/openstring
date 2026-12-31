@@ -23,6 +23,7 @@
   <button class="go" id="start">Start today's round</button>
   <div><p class="soft" style="margin-bottom:6px">Answer by</p><div class="chips" id="how"></div></div>
   <p class="soft" id="howT"></p>
+  <button class="plain" id="homeSync" hidden>Sign in to keep one progress on every device</button>
   <div class="strings" id="paths"></div>
 </main>
 
@@ -79,9 +80,17 @@
 </main>
 
 <main class="view" id="opts" hidden>
-  <h1>Setup</h1><div class="set" id="setL"></div>
+  <h1>Setup</h1>
+  <div class="next" id="syBox"><h2 id="syT"></h2><p class="soft" id="syM"></p>
+    <form id="syForm" hidden>
+      <button type="button" class="alt" id="syG">Sign in with Google</button>
+      <label for="syMail">Email</label><input id="syMail" type="email" autocomplete="username" autocapitalize="off">
+      <label for="syPass">Password</label><input id="syPass" type="password" autocomplete="current-password">
+      <button class="go">Sign in</button>
+    </form>
+    <p id="syE" role="status"></p><button class="alt" id="syOut" hidden>Sign out on this device</button></div><div class="set" id="setL"></div>
   <p class="soft">With the mic on, the app hears pitch, not which string you used. The same pitch played on another string counts as right, so keep to the string it asks for. Sound is processed on your device and never recorded.</p>
-  <div id="moveBox"><h2>Move my progress</h2><p class="soft" id="moveM">Each copy of the app keeps its own progress. Copy a code here, then load it in the other copy.</p><textarea id="moveT" aria-label="Progress code" placeholder="Paste a progress code here"></textarea><div class="two"><button class="plain" id="moveOut">Copy code</button><button class="plain" id="moveIn">Load</button></div></div>
+  <div id="moveBox"><h2>Move my progress</h2><p class="soft" id="moveM">Bring progress over from a copy that isn't signed in, such as the claude.ai page. Copy a code there, then load it here.</p><textarea id="moveT" aria-label="Progress code" placeholder="Paste a progress code here"></textarea><div class="two"><button class="plain" id="moveOut">Copy code</button><button class="plain" id="moveIn">Load</button></div></div>
   <button class="plain" id="wipe">Reset my progress</button>
 </main>
 <nav id="nav"></nav>
@@ -102,6 +111,8 @@
 <script src="js/settings.js"></script>
 <script src="js/router.js"></script>
 <script src="js/cloud.js"></script>
+<script src="js/sync.js"></script>
 <script src="js/boot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" async onload="initSync()"></script>
 </body>
 </html>

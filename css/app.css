@@ -690,3 +690,35 @@ nav button[aria-current='page'] {
   border-radius: 12px;
   padding: 12px;
 }
+
+/* ---------- Sync ---------- */
+#syForm {
+  display: grid;
+  gap: 8px;
+}
+#syForm input {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+}
+.alt {
+  background: var(--bg);
+  font-weight: 700;
+  padding: 8px 16px;
+}
+#syE:empty {
+  display: none;
+}
+@media (min-width: 800px) {
+  #home .strings {
+    grid-row: 1/7;
+  }
+  #homeSync {
+    align-self: start;
+  }
+}

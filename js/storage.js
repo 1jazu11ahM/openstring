@@ -49,6 +49,7 @@ function save() {
   try {
     localStorage.setItem('openstring', JSON.stringify(S));
   } catch {}
+  scheduleSync();
   clearTimeout(timer);
   if (cloud)
     timer = setTimeout(

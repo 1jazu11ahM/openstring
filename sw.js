@@ -1,6 +1,6 @@
 // Offline support. Same-origin files are network-first (updates show right away), with the cache as a fallback offline.
 // When you add, rename or remove a file in css/, js/, fonts/ or icons/: update SHELL and bump CACHE (tests/smoke.py checks SHELL).
-const CACHE = 'openstring-v1';
+const CACHE = 'openstring-v2';
 const SHELL = [
   './',
   'index.html',
@@ -22,6 +22,7 @@ const SHELL = [
   'js/settings.js',
   'js/router.js',
   'js/cloud.js',
+  'js/sync.js',
   'js/boot.js',
   'icons/icon-180.png',
   'icons/icon-192.png',

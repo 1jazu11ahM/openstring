@@ -16,6 +16,7 @@ with sync_playwright() as p:
         g = b.new_page(viewport={"width": w, "height": h})
         errs = []
         g.on("pageerror", lambda e: errs.append(str(e)))
+        g.route("**/cdn.jsdelivr.net/**", lambda r: r.abort())
         g.on("response", lambda r: errs.append(f"{r.status} {r.url}") if r.status >= 400 else None)
         g.goto(url)
         for v in ("home", "course", "map", "tuner", "opts"):

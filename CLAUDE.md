@@ -14,7 +14,7 @@ Open String is Ijaz's own app for learning every note on the guitar neck, on his
 - Force-push or rewrite history on `main`.
 - Delete saved progress, or change how it is saved so that old progress no longer loads.
 - Remove a feature Ijaz didn't ask to remove.
-- Add an account, a database or a paid service.
+- Change the Supabase database (tables, rules), sign-in settings, or add a paid service.
 - Change anything outside this repo.
 
 ## How to make a change
@@ -22,7 +22,7 @@ Open String is Ijaz's own app for learning every note on the guitar neck, on his
 0. Read the top of `CHANGES.md` to see what other chats changed recently.
 1. Start from the newest `main` (`git pull`).
 2. Make the change.
-3. Run `python3 tests/smoke.py`, plus `python3 tests/mic.py` if you touched `pitch.js`, `sound.js`, `practice.js` or `runner.js`. Fix what you broke.
+3. Run `python3 tests/smoke.py`, plus `python3 tests/mic.py` if you touched `pitch.js`, `sound.js`, `practice.js` or `runner.js`, and `python3 tests/sync.py` if you touched `sync.js` or `storage.js`. Fix what you broke.
 4. Keep the notes current in the same commit:
    - Add one line at the top of the list in `CHANGES.md` (`- YYYY-MM-DD — what changed`).
    - If you moved, added or removed a file, or changed how something works, update this file. Update `README.md` for features people use.
@@ -51,9 +51,11 @@ GitHub Pages serves `main` at https://1jazu11ahm.github.io/openstring/ a minute 
   | `settings.js` | Setup page, reset, "Move my progress" |
   | `router.js` | tabs and `show(page)`; leaving a page stops the mic, metronome and demo |
   | `cloud.js` | only for the older copy on claude.ai. Does nothing here |
+  | `sync.js` | Supabase sign-in and sync: `initSync()`, `sync()`, `drawSync()` |
   | `boot.js` | connects everything, offline support, first page. **Loaded last** |
 - `css/app.css` — all styles, in sections named at the top. Colours are variables in `:root`, each with a light and a dark value.
 - `sw.js` — offline support. Network-first, so updates show right away. **When you add, rename or remove a file in `css/`, `js/`, `fonts/` or `icons/`, add it to `SHELL` and bump `CACHE`** (`smoke.py` fails if `SHELL` is missing a file). It only clears caches named `openstring-…`, because Flip and QuizCraft share the same web address.
+- `supabase/setup.sql` — creates the `openstring` table and its rules. Run once.
 - `fonts/` — Familjen Grotesk (SIL Open Font License), stored here so it works offline. `icons/icon.svg` is the source of the app icons.
 - Formatting: Prettier (`.prettierrc.json`). After editing, run `npx -y prettier@3 --write "js/*.js" css/app.css sw.js`.
 
@@ -65,7 +67,11 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 - `course` — per exercise: `r` rounds passed (0–4), `n` times played, `at` last time.
 - `days` — answers per day, for the streak. `set` — settings. `wiped` — time of the last reset.
 
-Safari, the Home Screen app and each device keep **separate** progress. "Move my progress" in Setup copies it across. `merge()` keeps the newer record of each note.
+**Sync (signed in):** one row per user in the Supabase table `openstring` (`user_id`, `data` jsonb), so progress is the same on every device. `sync()` downloads, joins with `merge()` (newer record of each note wins, highest course round wins, a reset wipes older data everywhere), then uploads if something changed. It runs after each answer, when the app opens or closes, when the internet returns, and every 2 minutes. Settings (mic sensitivity, left-handed…) stay per device on purpose. Practice still works offline and catches up later.
+
+- Supabase project ref `qwhdrdbryslzpjoewvli`, shared with QuizCraft and Flip, **separate table**. Never touch their tables (`docs`, `flipclock`).
+- Google sign-in needs `https://1jazu11ahm.github.io/openstring/` in Supabase → Auth → Redirect URLs. In the Home Screen app, email sign-in works best.
+- Until he signs in, Safari, the Home Screen app and each device keep separate progress. "Move my progress" copies it by hand.
 
 **Practice levels:** right first time and quick = up one level, but only when the note is due (or still at level 0–1). A miss = down two. Waits: 0, 0, 1, 3, 7, 21 days. Colours: red 0, orange 1, yellow 2, light green 3, dark green 4–5.
 
