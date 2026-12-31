@@ -1,0 +1,29 @@
+# Open String
+
+Learn every note on the guitar neck. Made for iPhone and iPad, and works on a computer too.
+
+**Live:** https://1jazu11ahm.github.io/openstring/
+
+## Features
+
+- **Practice:** the app names a note and a string, and you find it. Tap the neck, play your real guitar into the mic, or name a lit fret
+- **Spaced repetition:** missed notes come back soon, known notes wait 1, 3, 7, then 21 days
+- **Course:** 13 exercises in four rounds: no clock, then 40, 60 and 80 BPM with a metronome. "Watch it" shows an example first
+- **Neck map:** see where every note is, and your progress in colour
+- **Tuner** for standard tuning
+- Left-handed neck, sharps or flats, spoken notes, day streak, light and dark
+- Works offline. Sound is processed on your device and never recorded
+
+The mic hears pitch, not which string you used, so keep to the string it asks for.
+
+## Put it on your Home Screen
+
+Open the live link in Safari → Share → Add to Home Screen. Progress is saved separately on each device; use Setup → Move my progress to copy it across.
+
+## Setup (once)
+
+GitHub → Settings → Pages → Deploy from a branch → `main` / root.
+
+## For developers
+
+No build step. See `CLAUDE.md` for how the code is organized and `CHANGES.md` for recent changes. Tests need Python and Playwright: `python3 tests/smoke.py` and `python3 tests/mic.py`.

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open String</title>
+<meta name="claude:search" content="Open String is a guitar fretboard trainer. It names a note and a string, and you find it by tapping a virtual neck or playing a real guitar into the microphone. Spaced repetition brings weak notes back sooner. Includes a note map, progress heat map, daily streak and tuner. Similar to Fret Pro and other fretboard note trainers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Open String">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#a5d0d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10292f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+<main class="view" id="home">
+  <div class="top"><div><h1>Open String</h1><p class="soft" id="sum"></p></div><div><b id="streak">0</b><p class="soft" id="streakL">day streak</p></div></div>
+  <button class="go" id="start">Start today's round</button>
+  <div><p class="soft" style="margin-bottom:6px">Answer by</p><div class="chips" id="how"></div></div>
+  <p class="soft" id="howT"></p>
+  <div class="strings" id="paths"></div>
+</main>
+
+<main class="view" id="round" hidden>
+  <div class="bar"><button id="quit" aria-label="End round">✕</button><div class="t"><i id="prog"></i></div><span id="cnt"></span></div>
+  <div class="ask" id="ask" aria-live="polite"><b id="qn"></b><div><p id="qs"></p><p class="soft" id="qh"></p></div><div id="beat" hidden></div></div>
+  <div id="micbar" hidden><div id="lvl"><i></i></div><span id="mict">Listening</span></div>
+  <div class="neck" id="neckR"></div>
+  <div id="names" hidden></div>
+</main>
+
+<main class="view" id="done" hidden>
+  <h1 id="dT"></h1>
+  <div class="res"><div><b id="dA"></b>first try</div><div><b id="dS"></b>average</div><div><b id="dU"></b>moved up</div></div>
+  <p id="dW"></p>
+  <button class="go" id="again">Another round</button><button class="plain" id="dH">Back to strings</button>
+</main>
+
+<main class="view" id="course" hidden>
+  <h1>Course</h1>
+  <div class="rounds" id="cr"></div>
+  <div class="next"><p class="soft" id="cnR"></p><h2 id="cnT"></h2><p id="cnD"></p><button class="go" id="cnG">Open exercise</button></div>
+  <div id="cl"></div>
+</main>
+<main class="view" id="ex" hidden>
+  <div class="bar"><button id="exB" aria-label="Back to course">‹</button><h2 id="exT"></h2></div>
+  <ol id="exS"></ol>
+  <div><p class="soft" style="margin-bottom:6px">Speed</p><div class="chips" id="exL"></div></div>
+  <div><p class="soft" style="margin-bottom:6px">Answer by</p><div class="chips" id="exH"></div></div>
+  <p id="exE" hidden></p>
+  <div class="two"><button class="plain" id="exW">Watch it</button><button class="go" id="exG">Start</button></div>
+  <div class="neck" id="neckE"></div>
+</main>
+<main class="view" id="cdone" hidden>
+  <h1 id="cdT"></h1>
+  <div class="res"><div><b id="cdA"></b><span id="cdL"></span></div><div><b id="cdM"></b>missed</div><div><b id="cdS"></b>speed</div></div>
+  <p id="cdW"></p>
+  <button class="go" id="cdN"></button><button class="plain" id="cdR">Same exercise again</button><button class="plain" id="cdB">Back to course</button>
+</main>
+
+<main class="view" id="map" hidden>
+  <h1>The neck</h1>
+  <div class="chips" id="mapM"></div>
+  <div class="chips" id="mapN"></div>
+  <p class="soft" id="mapT"></p>
+  <div class="neck" id="neckM"></div>
+</main>
+
+<main class="view" id="tuner" hidden>
+  <h1>Tuner</h1>
+  <div id="tn">–</div><div class="dial"><i id="tp"></i></div><div id="tl" hidden><span>Mic level</span><div><i></i></div></div><p id="tm">Turn on the mic, then pluck one string.</p>
+  <button class="go" id="tb">Turn on mic</button>
+  <p class="soft">Standard tuning, thickest string to thinnest: E A D G B E.</p>
+</main>
+
+<main class="view" id="opts" hidden>
+  <h1>Setup</h1><div class="set" id="setL"></div>
+  <p class="soft">With the mic on, the app hears pitch, not which string you used. The same pitch played on another string counts as right, so keep to the string it asks for. Sound is processed on your device and never recorded.</p>
+  <div id="moveBox"><h2>Move my progress</h2><p class="soft" id="moveM">Each copy of the app keeps its own progress. Copy a code here, then load it in the other copy.</p><textarea id="moveT" aria-label="Progress code" placeholder="Paste a progress code here"></textarea><div class="two"><button class="plain" id="moveOut">Copy code</button><button class="plain" id="moveIn">Load</button></div></div>
+  <button class="plain" id="wipe">Reset my progress</button>
+</main>
+<nav id="nav"></nav>
+</div>
+
+<script src="js/pitch.js"></script>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/neck.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/course.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/map.js"></script>
+<script src="js/tuner.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/router.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
