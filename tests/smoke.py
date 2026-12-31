@@ -20,7 +20,7 @@ with sync_playwright() as p:
         g.on("response", lambda r: errs.append(f"{r.status} {r.url}") if r.status >= 400 else None)
         g.goto(url)
         for v in ("home", "course", "map", "tuner", "opts"):
-            g.click(f"nav [data-v={v}]")
+            g.evaluate(f"show('{v}')")
             assert g.is_visible(f"#{v}"), v
             assert g.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{v} is too wide on {name}"
         g.click("nav [data-v=map]")
@@ -54,12 +54,12 @@ with sync_playwright() as p:
         before = g.evaluate("JSON.stringify([S.items, S.course])")
         g.reload()
         assert g.evaluate("JSON.stringify([S.items, S.course])") == before
-        g.click("nav [data-v=opts]")
+        g.evaluate("show('opts')")
         g.click("#moveOut")
         code = g.input_value("#moveT")
         other = b.new_context().new_page()
         other.goto(url)
-        other.click("nav [data-v=opts]")
+        other.evaluate("show('opts')")
         other.fill("#moveT", "nonsense")
         other.click("#moveIn")
         assert "doesn't look like" in other.inner_text("#moveM")

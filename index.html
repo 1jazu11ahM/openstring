@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Open String">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#a5d0d8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10292f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,78 +19,85 @@
 <div id="app">
 
 <main class="view" id="home">
-  <div class="top"><div><h1>Open String</h1><p class="soft" id="sum"></p></div><div><b id="streak">0</b><p class="soft" id="streakL">day streak</p></div></div>
-  <button class="go" id="start">Start today's round</button>
-  <div><p class="soft" style="margin-bottom:6px">Answer by</p><div class="chips" id="how"></div></div>
-  <p class="soft" id="howT"></p>
-  <button class="plain" id="homeSync" hidden>Sign in to keep one progress on every device</button>
-  <div class="strings" id="paths"></div>
+  <div class="top"><div><p class="soft" id="date"></p><h1>Today</h1></div><div><span id="streakL"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 .5 2 1.5 2C7.5 7 6 4 8 1z" fill="#e4572e"/></svg><span id="streak"></span></span><button class="round" id="gear" aria-label="Setup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></button></div></div>
+  <div class="tile hw" id="hero"><svg id="waves" viewBox="0 0 358 112" preserveAspectRatio="none" aria-hidden="true"></svg><div><div><b id="heroT"></b><span id="heroD"></span></div><button class="go" id="start">Start</button></div></div>
+  <button class="tile" id="homeCourse" data-s="4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span><b id="hcT"></b><small id="hcD"></small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="tile" id="homeTuner" data-s="5"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8.5 8.5 0 0 1 16 0M12 17l3.5-6"/></svg><span><b>Tuner</b><small>Tune up before you play</small></span></button>
+  <section class="left"><div class="head2" style="padding-bottom:8px"><h2>Your strings</h2><span class="soft" id="sum"></span></div><div class="group" id="paths"></div></section>
+  <button class="plain" id="homeSync" hidden>Sign in to share progress</button>
 </main>
 
 <main class="view" id="round" hidden>
-  <div class="bar"><button id="quit" aria-label="End round">✕</button><div class="t"><i id="prog"></i></div><span id="cnt"></span></div>
-  <div class="ask" id="ask" aria-live="polite"><b id="qn"></b><div><p id="qs"></p><p class="soft" id="qh"></p></div><div id="beat" hidden></div></div>
-  <div id="micbar" hidden><div id="lvl"><i></i></div><span id="mict">Listening</span></div>
-  <div class="neck" id="neckR"></div>
-  <div id="names" hidden></div>
+  <div class="head">
+    <div class="bar"><button class="round" id="quit" aria-label="End round"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="t"><i id="prog"></i></div><span id="cnt"></span></div>
+    <div class="ask" id="ask" aria-live="polite"><b id="qn"></b><div><p id="qs"></p><p id="qh"></p></div><div id="beat" hidden></div></div>
+  </div>
+  <div class="sheet">
+    <div id="micbar" hidden><div id="lvl"><i></i></div><span id="mict">Listening</span></div>
+    <div class="neck" id="neckR"></div>
+    <div id="names" hidden></div>
+    <div class="chips" id="modes"></div>
+  </div>
 </main>
 
 <main class="view" id="done" hidden>
-  <h1 id="dT"></h1>
-  <div class="res"><div><b id="dA"></b>first try</div><div><b id="dS"></b>average</div><div><b id="dU"></b>moved up</div></div>
+  <div class="tile" id="dC"><h1 id="dT"></h1><div class="res"><div><b id="dA"></b>first try</div><div><b id="dS"></b>average</div><div><b id="dU"></b>moved up</div></div></div>
   <p id="dW"></p>
-  <button class="go" id="again">Another round</button><button class="plain" id="dH">Back to strings</button>
+  <button class="go" id="again">Another round</button><button class="plain" id="dH">Back to Today</button>
 </main>
 
 <main class="view" id="course" hidden>
   <h1>Course</h1>
-  <div class="rounds" id="cr"></div>
-  <div class="next"><p class="soft" id="cnR"></p><h2 id="cnT"></h2><p id="cnD"></p><button class="go" id="cnG">Open exercise</button></div>
-  <div id="cl"></div>
+  <div id="cr"></div>
+  <div class="tile" id="cn"><p id="cnR"></p><h2 id="cnT"></h2><svg id="cnP" viewBox="0 0 124 74" aria-hidden="true"></svg><p id="cnD"></p><div class="two"><button id="cnH">How it works</button><button id="cnG">Start</button></div></div>
+  <div class="head2"><h2>All 13 exercises</h2><span class="soft" id="cnC"></span></div>
+  <div class="group" id="cl"></div>
 </main>
 <main class="view" id="ex" hidden>
-  <div class="bar"><button id="exB" aria-label="Back to course">‹</button><h2 id="exT"></h2></div>
+  <div class="oph"><button class="round" id="exB" aria-label="Back to course"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="exT"></h2></div>
   <ol id="exS"></ol>
-  <div><p class="soft" style="margin-bottom:6px">Speed</p><div class="chips" id="exL"></div></div>
-  <div><p class="soft" style="margin-bottom:6px">Answer by</p><div class="chips" id="exH"></div></div>
+  <div class="lab"><p class="soft">Speed</p><div class="chips" id="exL"></div></div>
+  <div class="lab"><p class="soft">Answer by</p><div class="chips" id="exH"></div></div>
   <p id="exE" hidden></p>
-  <div class="two"><button class="plain" id="exW">Watch it</button><button class="go" id="exG">Start</button></div>
+  <div class="two"><button class="plain" id="exW" style="min-height:54px;border-radius:27px">Watch it</button><button class="go" id="exG">Start</button></div>
   <div class="neck" id="neckE"></div>
 </main>
 <main class="view" id="cdone" hidden>
-  <h1 id="cdT"></h1>
-  <div class="res"><div><b id="cdA"></b><span id="cdL"></span></div><div><b id="cdM"></b>missed</div><div><b id="cdS"></b>speed</div></div>
+  <div class="tile" id="cdC"><h1 id="cdT"></h1><div class="res"><div><b id="cdA"></b><span id="cdL"></span></div><div><b id="cdM"></b>missed</div><div><b id="cdS"></b>speed</div></div></div>
   <p id="cdW"></p>
   <button class="go" id="cdN"></button><button class="plain" id="cdR">Same exercise again</button><button class="plain" id="cdB">Back to course</button>
 </main>
 
 <main class="view" id="map" hidden>
-  <h1>The neck</h1>
+  <h1>Neck</h1>
   <div class="chips" id="mapM"></div>
   <div class="chips" id="mapN"></div>
-  <p class="soft" id="mapT"></p>
+  <div class="soft" id="mapT"></div>
   <div class="neck" id="neckM"></div>
 </main>
 
 <main class="view" id="tuner" hidden>
   <h1>Tuner</h1>
-  <div id="tn">–</div><div class="dial"><i id="tp"></i></div><div id="tl" hidden><span>Mic level</span><div><i></i></div></div><p id="tm">Turn on the mic, then pluck one string.</p>
+  <div id="tunS"></div>
+  <div id="tunC"><div id="tn">–</div><div class="dial"><i id="tp"></i></div><p id="tm">Turn on the mic, then pluck one string.</p></div>
+  <div id="tl" hidden><span>Mic level</span><div><i></i></div></div>
   <button class="go" id="tb">Turn on mic</button>
-  <p class="soft">Standard tuning, thickest string to thinnest: E A D G B E.</p>
+  <p class="soft">With the mic off, tap a circle to hear how that string should sound.</p>
 </main>
 
 <main class="view" id="opts" hidden>
-  <h1>Setup</h1>
-  <div class="next" id="syBox"><h2 id="syT"></h2><p class="soft" id="syM"></p>
+  <div class="oph"><button class="round" id="opB" aria-label="Back to Today"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Setup</h1></div>
+  <div class="group pad" id="syBox"><h2 id="syT"></h2><p class="soft" id="syM"></p>
     <form id="syForm" hidden>
-      <button type="button" class="alt" id="syG">Sign in with Google</button>
+      <button type="button" class="go" id="syG">Sign in with Google</button>
       <label for="syMail">Email</label><input id="syMail" type="email" autocomplete="username" autocapitalize="off">
       <label for="syPass">Password</label><input id="syPass" type="password" autocomplete="current-password">
-      <button class="go">Sign in</button>
+      <button class="alt" id="syIn">Sign in with email</button>
     </form>
-    <p id="syE" role="status"></p><button class="alt" id="syOut" hidden>Sign out on this device</button></div><div class="set" id="setL"></div>
+    <p id="syE" role="status"></p><button class="alt" id="syOut" hidden>Sign out on this device</button></div>
+  <div class="group set" id="setL"></div>
   <p class="soft">With the mic on, the app hears pitch, not which string you used. The same pitch played on another string counts as right, so keep to the string it asks for. Sound is processed on your device and never recorded.</p>
-  <div id="moveBox"><h2>Move my progress</h2><p class="soft" id="moveM">Bring progress over from a copy that isn't signed in, such as the claude.ai page. Copy a code there, then load it here.</p><textarea id="moveT" aria-label="Progress code" placeholder="Paste a progress code here"></textarea><div class="two"><button class="plain" id="moveOut">Copy code</button><button class="plain" id="moveIn">Load</button></div></div>
+  <div class="group pad" id="moveBox"><h2>Move my progress</h2><p class="soft" id="moveM">Bring progress over from a copy that isn't signed in, such as the claude.ai page. Copy a code there, then load it here.</p><textarea id="moveT" aria-label="Progress code" placeholder="Paste a progress code here"></textarea><div class="two"><button class="alt" id="moveOut">Copy code</button><button class="alt" id="moveIn">Load</button></div></div>
   <button class="plain" id="wipe">Reset my progress</button>
 </main>
 <nav id="nav"></nav>

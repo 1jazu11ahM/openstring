@@ -17,11 +17,10 @@ async function run(e, l) {
   show('round');
   C = { e, l, how, q: e.g(prog(e).n + 1), i: -1, hit: 0, miss: 0, wrong: 0, done: false, beat: l ? 60000 / BPM[l] : 0 };
   $('names').hidden = true;
-  $('micbar').hidden = how !== 'mic';
-  $('mict').textContent = 'Listening';
+  drawMic(how);
+  drawModes();
   $('beat').hidden = !l;
   $('beat').textContent = '';
-  $('qn').style.fontSize = '';
   runNeck();
   if (!l) return step(0);
   C.t0 = performance.now() + 300 + 4 * C.beat;
@@ -54,7 +53,8 @@ const runNeck = () =>
       pluck(BASE[s] + f);
       judge(s, f);
     },
-    C.e.top
+    C.e.top,
+    C.q[Math.max(0, C.i)].s
   );
 const label = x => `${noteName(x.p)} on ${SN[x.s]}`;
 function draw(i) {
@@ -63,11 +63,11 @@ function draw(i) {
     nm = noteName(x.p);
   $('ask').className = 'ask';
   $('qn').textContent = nm;
-  $('qn').style.fontSize = nm.length > 3 ? '40px' : '';
+  $('qn').style.fontSize = nm.length > 3 ? '52px' : '';
   $('qs').textContent = `on the ${SN[x.s]} string`;
   $('qh').textContent = !C.l && x.h ? x.h : nx ? 'Next: ' + label(nx) : 'Last one';
-  $('prog').style.width = (100 * i) / C.q.length + '%';
-  $('cnt').textContent = `${i + 1}/${C.q.length}`;
+  drawProgress(i, C.q.length);
+  $('round').dataset.s = $('neckR').dataset.on = x.s;
 }
 function step(i) {
   if (!C) return;
@@ -199,6 +199,7 @@ function endRun() {
   save();
   show('cdone');
   const nx = upNext();
+  $('cdC').dataset.s = tintOf(e);
   $('cdT').textContent = ok ? `${ROUND[l]}: done` : 'Good practice';
   $('cdA').textContent = pct + '%';
   $('cdL').textContent = l ? 'on time' : 'first try';

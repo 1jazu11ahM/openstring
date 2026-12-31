@@ -1,7 +1,8 @@
 'use strict';
 // A practice round: picks notes with spaced repetition and checks answers.
 
-let R = null;
+let R = null,
+  notice = ''; // a one-time message shown above the neck
 function choose() {
   const now = Date.now(),
     pool = R.pool.filter(k => !R.last.includes(k)),
@@ -21,16 +22,11 @@ function choose() {
   return src[0];
 }
 async function start(pool) {
-  let how = S.set.how;
   ac();
-  if (how === 'mic') {
-    if (!(await micOn())) {
-      how = 'tap';
-      R = null;
-      show('home');
-      $('howT').textContent = NOMIC;
-      return;
-    }
+  let how = S.set.how;
+  if (how === 'mic' && !(await micOn())) {
+    how = 'tap';
+    notice = NOMIC;
   }
   $('beat').hidden = true;
   R = { pool, how, i: 0, last: [], first: 0, asked: 0, ms: 0, timed: 0, up: 0, miss: {}, len: +S.set.len };
@@ -45,15 +41,30 @@ function next() {
     [s, f] = k.split('-').map(Number);
   R.last = [k, ...R.last].slice(0, Math.min(2, R.pool.length - 1));
   R.q = { k, s, f, p: pc(s, f), wrong: 0, fresh: !S.items[k], t: performance.now(), lock: false };
-  $('prog').style.width = (100 * R.i) / R.len + '%';
-  $('cnt').textContent = `${R.i + 1}/${R.len}`;
+  drawProgress(R.i, R.len);
+  pose();
+}
+function drawProgress(i, n) {
+  $('prog').parentNode.style.setProperty('--n', n);
+  $('prog').style.width = (100 * i) / n + '%';
+  $('cnt').textContent = `${i + 1}/${n}`;
+}
+// shows the current question in the current mode (tap, guitar or name)
+function pose() {
+  const { s, f } = R.q;
+  R.q.t = performance.now();
+  $('round').dataset.s = s;
   const nm = noteName(R.q.p),
     byName = R.how === 'name';
   $('ask').className = 'ask';
   $('qn').textContent = byName ? (R.q.fresh ? nm : '?') : nm;
-  $('qn').style.fontSize = nm.length > 3 ? '40px' : '';
+  $('qn').style.fontSize = nm.length > 3 ? '52px' : '';
   $('qs').textContent = byName ? 'Which note is lit?' : `on the ${SN[s]} string`;
-  $('qh').textContent = R.q.fresh ? (f ? `New note. It's at fret ${f}.` : `New note. It's the open string.`) : '';
+  $('qh').textContent = R.q.fresh
+    ? f
+      ? `New note. It's at fret ${f}.`
+      : `New note. It's the open string.`
+    : { tap: 'Tap the right fret', mic: 'Play it on your guitar', name: 'Pick its name below' }[R.how];
   neck(
     $('neckR'),
     () => null,
@@ -61,12 +72,14 @@ function next() {
       if (R.how !== 'tap' || !R.q || R.q.lock) return;
       pluck(BASE[s2] + f2);
       answer(s2 === R.q.s && f2 % 12 === R.q.f, s2, f2);
-    }
+    },
+    12,
+    s
   );
+  drawModes();
   if (R.q.fresh || byName) mark(s, f, 'glow', R.q.fresh ? nm : '');
   $('names').hidden = !byName;
-  $('micbar').hidden = R.how !== 'mic';
-  $('mict').textContent = 'Listening';
+  drawMic(R.how);
   if (byName) {
     const acc = R.pool.some(k2 => {
       const [a, b] = k2.split('-').map(Number);
@@ -76,6 +89,45 @@ function next() {
     $('names').className = acc ? '' : 'seven';
     $('names').innerHTML = ps.map(p => `<button data-p="${p}">${noteName(p)}</button>`).join('');
   } else say(`${nm}, ${ORD[s]} string`);
+}
+function drawMic(how) {
+  $('micbar').hidden = how !== 'mic' && !notice;
+  $('lvl').hidden = how !== 'mic';
+  $('mict').textContent = notice || 'Listening';
+  notice = '';
+}
+const ICON = {
+  tap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V5a2 2 0 0 1 4 0v6l5 1.500c1 .3 1.5 1 1.300 2L18 21h-7l-5-6c1-1.5 2-1 3 0z"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  name: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l5-14h1l5 14M7 14h7"/></svg>',
+};
+// Tap / Guitar / Name at the bottom of the practice screen. Course exercises have no Name mode.
+function drawModes() {
+  const list = [
+    ['tap', ICON.tap + 'Tap'],
+    ['mic', ICON.mic + 'Guitar'],
+  ];
+  if (R) list.push(['name', ICON.name + 'Name']);
+  chips('modes', list, (R || C).how, setMode);
+}
+async function setMode(v) {
+  const run = R || C;
+  if (!run || run.how === v) return;
+  if (v === 'mic') {
+    if (!(await micOn())) {
+      notice = NOMIC;
+      return drawMic(run.how);
+    }
+    if (run !== (R || C)) return micOff(); // the round ended while the phone was asking
+  } else micOff();
+  gate.held = null;
+  run.how = S.set.how = v;
+  save();
+  if (R && !R.q.lock) pose();
+  else {
+    drawModes();
+    drawMic(v);
+  }
 }
 $('names').onclick = e => {
   const b = e.target.closest('button');
@@ -177,6 +229,7 @@ function finish() {
   const r = R;
   R = null;
   micOff();
+  $('dC').dataset.s = r.q ? r.q.s : 0;
   $('dT').textContent = r.asked && r.first / r.asked >= 0.9 ? 'Clean round' : 'Round done';
   $('dA').textContent = r.asked ? Math.round((100 * r.first) / r.asked) + '%' : '–';
   $('dS').textContent = r.timed ? (r.ms / r.timed / 1000).toFixed(1) + 's' : '–';

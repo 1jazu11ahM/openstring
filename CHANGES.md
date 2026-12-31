@@ -3,6 +3,7 @@
 One line per change, newest first, so any chat can see what other chats changed.
 Format: `- YYYY-MM-DD — what changed, in plain words`. Add your line in the same commit.
 
+- 2026-12-31 — New design, "Six Colours": every string has its own colour; Today page, sidebar on iPad, dark mode; switch Tap/Guitar/Name while practising; tap a string in the Tuner to hear it; new app icon
 - 2026-12-31 — One progress on every device: sign in with the QuizCraft/Flip account (Supabase table `openstring`)
 - 2026-12-31 — Moved to GitHub: split into index.html, css/app.css and 16 files in js/, like QuizCraft. Added app icon, offline support, "Move my progress" in Setup, CLAUDE.md, CHANGES.md and tests
 - 2026-12-31 — The progress key on the Neck page explains every colour

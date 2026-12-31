@@ -45,10 +45,10 @@ with sync_playwright() as p:
         return c, g
 
     def sign_in(g, pw="right"):
-        g.click("nav [data-v=opts]")
+        g.evaluate("show('opts')")
         g.fill("#syMail", "test@example.com")
         g.fill("#syPass", pw)
-        g.click("#syForm .go")
+        g.click("#syIn")
         g.wait_for_timeout(500)
 
     errs = []

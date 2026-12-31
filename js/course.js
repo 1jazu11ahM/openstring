@@ -17,16 +17,36 @@ function course() {
     (l, i) => `<div><i><u style="width:${(100 * EX.filter(x => prog(x).r > i).length) / EX.length}%"></u></i>${l}</div>`
   ).join('');
   $('cnR').textContent =
-    rd < 4
-      ? `Round ${rd + 1} of 4: ${EX.filter(x => prog(x).r > rd).length} of ${EX.length} done`
-      : 'All rounds done. Time for a brush-up.';
+    rd < 4 ? `Next, exercise ${EX.indexOf(e) + 1} of ${EX.length}` : 'All rounds done. Brush up on this one';
+  $('cn').dataset.s = tintOf(e);
   $('cnT').textContent = e.t;
   $('cnD').textContent = e.d;
-  $('cnG').onclick = () => openEx(e);
+  $('cnP').innerHTML = sketch(e);
+  $('cnH').onclick = () => openEx(e);
+  $('cnG').onclick = () => run(e, Math.min(3, prog(e).r));
+  $('cnC').textContent = rd < 4 ? `Round ${rd + 1}: ${EX.filter(x => prog(x).r > rd).length} done` : '';
   $('cl').innerHTML = EX.map(
     (x, i) =>
-      `<button data-i="${i}" aria-label="${x.t}, ${prog(x).r} of 4 rounds done"><span>${x.t}</span><span>${BPM.map((_, k) => `<s class="${prog(x).r > k ? 'y' : ''}"></s>`).join('')}</span></button>`
+      `<button data-i="${i}" data-s="${i < 5 ? i : 6}" aria-label="${x.t}, ${prog(x).r} of 4 rounds done"><span class="dot">${i < 5 ? letter(i) : i + 1}</span><span>${x.t}</span><span class="pips">${BPM.map((_, k) => `<s class="${prog(x).r > k ? 'y' : ''}"></s>`).join('')}</span></button>`
   ).join('');
+}
+// string exercises wear their string's colour, the others take turns
+const tintOf = e => (EX.indexOf(e) < 5 ? EX.indexOf(e) : [3, 4, 5, 0, 3, 4, 5, 0][EX.indexOf(e) - 5]);
+// a small picture of where the exercise goes on the neck (low E at the bottom, like tabs)
+function sketch(e) {
+  const top = e.top || 12,
+    y = s => 67 - s * 12,
+    seen = new Set();
+  let o = [0, 1, 2, 3, 4, 5]
+    .map(s => `<path d="M0 ${y(s)}H124" stroke="currentColor" stroke-width="2.5" opacity=".35"/>`)
+    .join('');
+  for (const x of e.g(0).slice(0, 18)) {
+    const k = x.s + '-' + x.f;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    o += `<circle cx="${7 + (x.f / top) * 110}" cy="${y(x.s)}" r="5" fill="currentColor"/>`;
+  }
+  return o;
 }
 $('cl').onclick = ev => {
   const b = ev.target.closest('button');
@@ -58,8 +78,8 @@ function drawEx() {
   chips(
     'exH',
     [
-      ['tap', 'Tap the neck'],
-      ['mic', 'Play my guitar'],
+      ['tap', ICON.tap + 'Tap'],
+      ['mic', ICON.mic + 'Guitar'],
     ],
     cHow(),
     v => {

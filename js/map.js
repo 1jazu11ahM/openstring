@@ -21,9 +21,13 @@ function map() {
     mn = +v;
     map();
   });
-  $('mapT').textContent =
+  $('mapT').innerHTML =
     mm === 'prog'
-      ? 'Grey: not started. Red: weak. Orange: just learning. Yellow: getting there. Light green: solid. Dark green: strong. Colours come from the Practice tab.'
+      ? '<div class="key">' +
+        ['un Not started', 'b0 Weak', 'b1 Just learning', 'b2 Getting there', 'b3 Solid', 'b4 Strong']
+          .map(x => `<span class="${x.slice(0, 2)}"><i></i>${x.slice(3)}</span>`)
+          .join('') +
+        '</div>'
       : mn < 0
         ? 'Tap any spot to hear it.'
         : `Every ${noteName(mn)} up to fret 12.`;

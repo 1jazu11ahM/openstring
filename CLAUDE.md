@@ -39,12 +39,12 @@ GitHub Pages serves `main` at https://1jazu11ahm.github.io/openstring/ a minute 
   | `pitch.js` | `detectPitch()` (YIN method: sound in, frequency out) and `NoteGate` (turns shaky readings into one clear note). No page code |
   | `core.js` | `$`, tuning `BASE` (MIDI numbers, low E first), string names `SN`, `NAT` (natural notes), `GAP` (days to wait per level), `pc()`, `key()`, `today()` |
   | `storage.js` | saved state `S`, `merge()`, `save()`, `noteName()`, `box()` |
-  | `lessons.js` | `PATHS` (what each string teaches), `pathPool()`, `streak()`, `home()` (Practice page), `chips()` |
+  | `lessons.js` | `PATHS` (what each string teaches), `pathPool()`, `streak()`, `current()` (string being learned), `home()` (Today page), `chips()` |
   | `neck.js` | `neck()` draws the guitar neck: upright on phones, sideways from 800 px; `mark()` |
   | `sound.js` | `pluck()`, `say()`, microphone: `micOn()`, `micOff()`, `listen()` |
-  | `practice.js` | a Practice round `R`: `choose()` (spaced repetition), `next()`, `heard()`, `answer()`, `finish()` |
+  | `practice.js` | a Practice round `R`: `choose()` (spaced repetition), `next()`, `heard()`, `answer()`, `finish()`, `setMode()` |
   | `exercises.js` | `EX`, the 13 course exercises. `g()` returns the steps |
-  | `course.js` | Course page, exercise page, "Watch it" demo, `upNext()` |
+  | `course.js` | Course page, exercise page, "Watch it" demo, `upNext()`, `sketch()` (small picture of an exercise) |
   | `runner.js` | plays an exercise `C`: metronome `tick()`, `judge()` (taps), `runMic()` (guitar), `endRun()` |
   | `map.js` | Neck page: notes and progress colours |
   | `tuner.js` | Tuner page |
@@ -56,7 +56,7 @@ GitHub Pages serves `main` at https://1jazu11ahm.github.io/openstring/ a minute 
 - `css/app.css` — all styles, in sections named at the top. Colours are variables in `:root`, each with a light and a dark value.
 - `sw.js` — offline support. Network-first, so updates show right away. **When you add, rename or remove a file in `css/`, `js/`, `fonts/` or `icons/`, add it to `SHELL` and bump `CACHE`** (`smoke.py` fails if `SHELL` is missing a file). It only clears caches named `openstring-…`, because Flip and QuizCraft share the same web address.
 - `supabase/setup.sql` — creates the `openstring` table and its rules. Run once.
-- `fonts/` — Familjen Grotesk (SIL Open Font License), stored here so it works offline. `icons/icon.svg` is the source of the app icons.
+- `fonts/` — Nunito (SIL Open Font License), stored here so it works offline. `icons/icon.svg` is the source of the app icons.
 - Formatting: Prettier (`.prettierrc.json`). After editing, run `npx -y prettier@3 --write "js/*.js" css/app.css sw.js`.
 
 ## How the data works
@@ -70,7 +70,7 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 **Sync (signed in):** one row per user in the Supabase table `openstring` (`user_id`, `data` jsonb), so progress is the same on every device. `sync()` downloads, joins with `merge()` (newer record of each note wins, highest course round wins, a reset wipes older data everywhere), then uploads if something changed. It runs after each answer, when the app opens or closes, when the internet returns, and every 2 minutes. Settings (mic sensitivity, left-handed…) stay per device on purpose. Practice still works offline and catches up later.
 
 - Supabase project ref `qwhdrdbryslzpjoewvli`, shared with QuizCraft and Flip, **separate table**. Never touch their tables (`docs`, `flipclock`).
-- Google sign-in needs `https://1jazu11ahm.github.io/openstring/` in Supabase → Auth → Redirect URLs. In the Home Screen app, email sign-in works best.
+- Google sign-in needs `https://1jazu11ahm.github.io/openstring/` in Supabase → Auth → Redirect URLs. Ijaz's account is Google only (no password), so the email boxes do not work for him.
 - Until he signs in, Safari, the Home Screen app and each device keep separate progress. "Move my progress" copies it by hand.
 
 **Practice levels:** right first time and quick = up one level, but only when the note is due (or still at level 0–1). A miss = down two. Waits: 0, 0, 1, 3, 7, 21 days. Colours: red 0, orange 1, yellow 2, light green 3, dark green 4–5.
@@ -86,8 +86,12 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 - A ringing note must not answer the next question: that's what `gate.hold()` does.
 - Tests use computer-made sounds. Only Ijaz can check a real guitar.
 
-## Design rules
+## Design rules ("Six Colours", chosen by Ijaz on Dec 31, 2026)
 
-- Phone first, big buttons, few words. Must also work on iPad and computer.
-- Sky blue background, dark wood neck, red main button; the dark theme is the same idea at night.
+- **Every string has its own colour, everywhere:** low E red, A orange, D yellow, G green, B blue, high E purple. Put `data-s="0…5"` on an element and use `--sc` (colour), `--si` (text on it) and `--sl` (the string's line on the neck). `data-s="6"` = sharps / no string. Never use a string's colour to mean another string.
+- Apple style: large titles, rounded white cards on light grey (black in dark mode), rounded system font (Nunito where Apple's isn't available), tab bar on phones, sidebar from 800 px.
+- Four tabs: Today, Course, Neck, Tuner. Setup is behind the button on Today (phones) or at the bottom of the sidebar. One main button per screen.
+- Tap / Guitar / Name is switched inside the practice screen (`drawModes()`, `setMode()` in `practice.js`), not before it.
+- Phone first, big buttons (44 px or more), few words. Check light and dark.
+- The canvas with all three design proposals is in Ijaz's claude.ai artifacts: "Open String redesign: 3 proposals". Night Stage and Pedalboard were not chosen.
 - Don't copy Fret Pro's name, look or artwork.

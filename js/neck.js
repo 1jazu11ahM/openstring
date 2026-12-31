@@ -1,7 +1,10 @@
 'use strict';
 // Draws the guitar neck.
 
-function neck(el, cell, tap, top = 12) {
+function neck(el, cell, tap, top = 12, on) {
+  // on = the string being asked about: the others fade back
+  if (on === undefined) delete el.dataset.on;
+  else el.dataset.on = on;
   const wide = innerWidth >= 800,
     left = S.set.left === 'yes',
     cols = [],
@@ -23,7 +26,7 @@ function neck(el, cell, tap, top = 12) {
       const c = cell(s, f) || {},
         sc = left ? 6 - s : s + 2;
       cols.push(
-        `<button data-s="${s}" data-f="${f}" class="f${f} ${[3, 5, 7, 9, 12, 15].includes(f) ? 'mk' : ''} ${f === top ? 'last' : ''} ${c.c || ''}" aria-label="${SN[s]} string, ${f ? 'fret ' + f : 'open'}" style="--w:${W[s]}px;--c:${s < 3 ? '#c79a5b' : '#d9d9d6'};grid-area:${wide ? `${6 - s}/${fc}` : `${f + 1}/${sc}`}"><span>${c.t || ''}</span></button>`
+        `<button data-s="${s}" data-f="${f}" class="f${f} ${[3, 5, 7, 9, 12, 15].includes(f) ? 'mk' : ''} ${f === top ? 'last' : ''} ${c.c || ''}" aria-label="${SN[s]} string, ${f ? 'fret ' + f : 'open'}" style="--w:${W[s]}px;grid-area:${wide ? `${6 - s}/${fc}` : `${f + 1}/${sc}`}"><span>${c.t || ''}</span></button>`
       );
     }
   }

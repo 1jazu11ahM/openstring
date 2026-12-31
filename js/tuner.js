@@ -2,6 +2,25 @@
 // The Tuner page.
 
 let sm = [];
+$('tunS').innerHTML = SN.map(
+  (n, s) => `<button data-s="${s}" aria-label="Hear the ${n} string">${SH[BASE[s] % 12]}</button>`
+).join('');
+function tuneTo(s) {
+  $('tunC').dataset.s = s;
+  $('tunS')
+    .querySelectorAll('button')
+    .forEach((b, i) => b.classList.toggle('on', i === s));
+}
+$('tunS').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b || mic) return;
+  const s = +b.dataset.s;
+  tuneTo(s);
+  $('tn').textContent = SH[BASE[s] % 12];
+  $('tm').textContent = `This is how the ${SN[s]} string should sound.`;
+  $('tp').style.left = '50%';
+  pluck(BASE[s]);
+};
 function tune(rms, f) {
   if (!f) return;
   sm.push(f);
@@ -14,6 +33,7 @@ function tune(rms, f) {
   });
   const c = Math.round((x - BASE[s]) * 100);
   $('tn').textContent = SH[BASE[s] % 12];
+  tuneTo(s);
   $('tp').style.left = 50 + Math.max(-48, Math.min(48, c)) + '%';
   $('tp').style.background = Math.abs(c) <= 5 ? 'var(--ok)' : '';
   $('tm').textContent =

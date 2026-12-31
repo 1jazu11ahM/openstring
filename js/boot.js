@@ -23,7 +23,10 @@ $('paths').onclick = e => {
   const b = e.target.closest('button');
   if (b) start(PATHS[b.dataset.i].keys);
 };
-$('dH').onclick = () => show('home');
+$('dH').onclick = $('opB').onclick = () => show('home');
+$('homeTuner').onclick = () => show('tuner');
+$('gear').onclick = () => show('opts');
+$('homeCourse').onclick = () => openEx(upNext());
 $('quit').onclick = () => show(C ? 'course' : 'home');
 let ww = innerWidth >= 800;
 addEventListener('resize', () => {
@@ -31,7 +34,7 @@ addEventListener('resize', () => {
   if (w === ww) return;
   ww = w;
   if (!$('map').hidden) map();
-  else if (R?.q && !R.q.lock) next();
+  else if (R?.q && !R.q.lock) pose();
   else if (C) {
     runNeck();
   }

@@ -12,6 +12,7 @@ Learn every note on the guitar neck. Made for iPhone and iPad, and works on a co
 - **Neck map:** see where every note is, and your progress in colour
 - **One progress everywhere:** sign in with your QuizCraft/Flip account on each device
 - **Tuner** for standard tuning
+- **Six Colours design:** each string has its own colour on every screen; tab bar on phones, sidebar on iPad
 - Left-handed neck, sharps or flats, spoken notes, day streak, light and dark
 - Works offline. Sound is processed on your device and never recorded
 
