@@ -149,23 +149,18 @@ function bringBack(s, f) {
 function heard(n) {
   if (C) return runMic(n);
   if (!R || R.how !== 'mic' || !R.q || R.q.lock) return;
-  const want = BASE[R.q.s] + R.q.f,
-    ok = n.midi === want || (R.q.f === 0 && n.midi === want + 12),
-    nm = noteName(((n.midi % 12) + 12) % 12);
-  if (ok) {
+  const p = n.midi % 12,
+    nm = noteName(p);
+  // any octave counts: the mic often hears the right note an octave too high or low
+  if (p === R.q.p) {
     gate.hold(n.midi);
     $('mict').textContent = 'Heard ' + nm;
     return answer(true, R.q.s, R.q.f);
   }
   if (!n.firm) return;
   gate.hold(n.midi);
-  if (n.midi % 12 === R.q.p) {
-    $('mict').textContent = `Heard ${nm}, but in another octave`;
-    return;
-  }
   $('mict').textContent = 'Heard ' + nm;
-  const f = n.midi - BASE[R.q.s];
-  answer(false, R.q.s, f >= 0 && f <= 12 ? f : null, nm);
+  answer(false, R.q.s, (p - (BASE[R.q.s] % 12) + 12) % 12, nm); // shows where that note is on this string
 }
 function answer(ok, s, f, said) {
   const q = R.q,

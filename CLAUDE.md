@@ -85,7 +85,8 @@ Everything is in the browser's `localStorage` under one key, `openstring`:
 - Turn off echo cancelling, noise suppression and auto gain. If the sound is pure silence, `micRetry()` reopens with the phone's defaults.
 - iPhone input is quiet, so the loudness limit follows the noise in the room.
 - The mic hears pitch, not which string was played. Don't claim otherwise in the app.
-- A ringing note must not answer the next question: that's what `gate.hold()` does.
+- The mic mishears octaves on a real guitar, so any octave of the right note counts in Practice and Course (Ijaz asked for this). Don't bring back an "another octave" message.
+- A ringing note must not answer the next question: that's what `gate.hold()` does. It also ignores the held note in other octaves, unless the sound gets louder (a new pluck).
 - Tests use computer-made sounds. Only Ijaz can check a real guitar.
 
 ## Design rules ("Six Colours", chosen by Ijaz on Dec 31, 2026)

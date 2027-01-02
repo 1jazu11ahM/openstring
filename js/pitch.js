@@ -60,6 +60,11 @@ class NoteGate {
       this.n = 1;
     }
     if (m === this.held) return null;
+    // same note in another octave: usually the old note misheard, unless the sound also got louder (a new pluck)
+    if (this.held !== null && (m - this.held) % 12 === 0 && rms < this.low * 1.25) {
+      this.n = 0;
+      return null;
+    }
     return this.n === 3 ? { midi: m, firm: false } : this.n === 8 ? { midi: m, firm: true } : null;
   }
   hold(m) {

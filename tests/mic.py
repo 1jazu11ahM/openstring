@@ -49,6 +49,23 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     g = b.new_page()
     g.goto(url)
+    # any octave is right; a ringing note misheard an octave off must not answer again, but a new pluck must
+    got = g.evaluate("""() => {
+      const t = new NoteGate(), f = m => 440 * 2 ** ((m - 69) / 12), out = [];
+      const play = (m, rms) => { let hit = 0; for (let i = 0; i < 10; i++) if (t.feed(rms, f(m), .002)) hit++; return hit > 0; };
+      out.push(play(45, .1)); t.hold(45);
+      out.push(play(57, .09), play(57, .125));
+      const real = [answer, good, bad], log = [];
+      answer = ok => log.push(ok); good = () => log.push(true); bad = () => log.push(false);
+      R = { how: 'mic', q: { s: 1, f: 3, p: 0 } };
+      for (const m of [36, 48, 60, 50]) heard({ midi: m, firm: true });
+      R = null; C = { i: 0, l: 0, q: [{ s: 1, f: 3, p: 0 }] };
+      for (const m of [36, 48, 60, 50]) heard({ midi: m, firm: true });
+      C = null; [answer, good, bad] = real;
+      return [out, log];
+    }""")
+    assert got == [[True, False, True], [True, True, True, False] * 2], got
+    print("ok any octave")
     notes = g.evaluate("EX[5].g(1).map(x => BASE[x.s] + x.f)")  # 'One note, every string', as a first run plays it
     b.close()
     for speed, lead, gap in ((0, 1, 0.9), (3, 3.35, 0.75)):

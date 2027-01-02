@@ -16,7 +16,7 @@ Learn every note on the guitar neck. Made for iPhone and iPad, and works on a co
 - Left-handed neck, sharps or flats, spoken notes, day streak, light and dark
 - Works offline. Sound is processed on your device and never recorded
 
-The mic hears pitch, not which string you used, so keep to the string it asks for.
+The mic checks the note name, not the string or the octave, so keep to the string it asks for.
 
 ## Put it on your Home Screen
 

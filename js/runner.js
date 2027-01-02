@@ -146,20 +146,16 @@ function bad(t) {
 function runMic(n) {
   if (C.i < 0) return;
   const x = C.q[C.i],
-    want = BASE[x.s] + x.f,
-    nm = noteName(((n.midi % 12) + 12) % 12);
+    nm = noteName(n.midi % 12);
   if (C.done) return;
-  if (n.midi === want) {
+  // any octave counts, as in Practice
+  if (n.midi % 12 === x.p) {
     gate.hold(n.midi);
     $('mict').textContent = 'Heard ' + nm;
     return good();
   }
   if (!n.firm) return;
   gate.hold(n.midi);
-  if (n.midi % 12 === x.p) {
-    $('mict').textContent = `Heard ${nm}, but in another octave`;
-    return;
-  }
   $('mict').textContent = 'Heard ' + nm;
   if (!C.l) bad(`That's ${nm}.`); // with the clock on, a stray sound costs nothing
 }
